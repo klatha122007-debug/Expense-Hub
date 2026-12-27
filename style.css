@@ -1,0 +1,354 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #eef0ff, #f8f5ff);
+    color: #252747;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 40px auto;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #292b70, #7054c8);
+    color: white;
+    padding: 35px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 22px rgba(41, 43, 112, 0.2);
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #e2ddff;
+    font-size: 15px;
+}
+
+/* SUMMARY CARDS */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 5px solid #7054c8;
+    box-shadow: 0 5px 18px rgba(40, 40, 100, 0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(40, 40, 100, 0.13);
+}
+
+.card h3 {
+    color: #777990;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 27px;
+    color: #292b70;
+}
+
+/* ADD TRANSACTION */
+
+.transaction {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(40, 40, 100, 0.08);
+}
+
+.transaction h2,
+.history h2,
+.monthly-summary h2 {
+    color: #292b70;
+    margin-bottom: 22px;
+    font-size: 23px;
+}
+
+.transaction input,
+.transaction select,
+.history input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #dedff0;
+    border-radius: 9px;
+    background: #fafaff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.transaction input:focus,
+.transaction select:focus,
+.history input:focus {
+    border-color: #7054c8;
+    box-shadow: 0 0 0 3px rgba(112, 84, 200, 0.1);
+}
+
+/* BUTTONS */
+
+button {
+    background: #393b83;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #7054c8;
+    transform: translateY(-2px);
+}
+
+/* MONTHLY SUMMARY */
+
+.monthly-summary {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(40, 40, 100, 0.08);
+}
+
+.monthly-summary h3 {
+    display: inline-block;
+    width: 32%;
+    background: #f0efff;
+    padding: 18px 12px;
+    margin: 5px 0;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #555779;
+}
+
+.monthly-summary h3 span {
+    display: block;
+    color: #393b83;
+    font-size: 21px;
+    margin-top: 10px;
+}
+
+/* TRANSACTION HISTORY */
+
+.history {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(40, 40, 100, 0.08);
+}
+
+.history ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+.history li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #f8f8ff;
+    padding: 17px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border-left: 4px solid #7054c8;
+    font-size: 14px;
+}
+
+.history li button {
+    padding: 9px 16px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 700px) {
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    .monthly-summary h3 {
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .transaction,
+    .history,
+    .monthly-summary {
+        padding: 20px;
+    }
+}
+/* IMPROVED TRANSACTION LAYOUT */
+
+.transaction {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 18px;
+}
+
+.transaction h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 5px;
+}
+
+.transaction input,
+.transaction select {
+    margin-bottom: 0;
+    padding: 16px;
+}
+
+.transaction button {
+    grid-column: 1 / -1;
+    width: fit-content;
+    padding: 14px 30px;
+}
+
+/* HISTORY IMPROVEMENT */
+
+.history li {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border-left: 4px solid #7054c8;
+    border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+    .transaction {
+        grid-template-columns: 1fr;
+    }
+
+    .transaction h2,
+    .transaction button {
+        grid-column: 1;
+    }
+
+    .history li {
+        grid-template-columns: 1fr auto;
+    }
+}
+/* SUMMARY CARD COLORS */
+
+.summary .card:nth-child(1) {
+    border-left: 5px solid #7054c8;
+}
+
+.summary .card:nth-child(2) {
+    border-left: 5px solid #20a477;
+}
+
+.summary .card:nth-child(3) {
+    border-left: 5px solid #e45b68;
+}
+
+/* HEADER IMPROVEMENT */
+
+header {
+    background: linear-gradient(120deg, #252765, #7955cc);
+    padding: 45px 25px;
+}
+
+header h1 {
+    letter-spacing: 1px;
+    font-size: 38px;
+}
+
+/* BUTTON IMPROVEMENT */
+
+button {
+    box-shadow: 0 4px 10px rgba(41, 43, 112, 0.15);
+}
+
+button:hover {
+    background: #7955cc;
+}
+.chart-section {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(40, 40, 100, 0.08);
+}
+
+.chart-section h2 {
+    color: #292b70;
+    margin-bottom: 20px;
+}
+
+.chart-container {
+    max-width: 420px;
+    height: 320px;
+    margin: auto;
+}
+/* PDF BUTTON */
+
+.history > button {
+    background: linear-gradient(135deg, #292b70, #7955cc);
+    padding: 13px 22px;
+    margin-bottom: 18px;
+    border-radius: 9px;
+}
+
+/* TRANSACTION HISTORY */
+
+.history li {
+    background: #f5f4ff;
+    border-left: 5px solid #7054c8;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 14px;
+    line-height: 1.8;
+}
+
+.history li button:first-of-type {
+    background: #e05260;
+}
+
+.history li button:last-of-type {
+    background: #20a477;
+}
+
+.history li button:hover {
+    opacity: 0.85;
+}
